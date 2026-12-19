@@ -1,0 +1,67 @@
+---
+import { repositoryGroups, type RepositoryLanguage } from '../data/repositories';
+
+const languageDotClass: Record<RepositoryLanguage, string> = {
+  'Vim script': 'bg-lang-vim',
+  Shell: 'bg-lang-shell',
+};
+---
+
+<section id="repositories" aria-labelledby="repositories-heading" class="space-y-6">
+  <h2 id="repositories-heading" class="text-lg font-semibold tracking-tight text-ink border-b border-line pb-2.5">
+    Repositories
+  </h2>
+
+  <div class="space-y-7">
+    {repositoryGroups.map((group) => (
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-ink">{group.title}</h3>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {group.items.map((repo) => (
+            <li>
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group h-full flex flex-col justify-between gap-3 rounded-xl border border-line bg-card p-4 hover:border-line-hover transition-colors"
+              >
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-sm font-semibold text-ink group-hover:text-accent transition-colors break-all">
+                      {repo.name}
+                    </span>
+                    <svg
+                      class="w-3.5 h-3.5 text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </div>
+                  <p class="text-xs sm:text-sm leading-relaxed text-ink-secondary">
+                    {repo.description}
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-xs text-ink-muted">
+                  <span
+                    class:list={['w-2.5 h-2.5 rounded-full shrink-0', languageDotClass[repo.language]]}
+                    aria-hidden="true"
+                  />
+                  <span>{repo.language}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

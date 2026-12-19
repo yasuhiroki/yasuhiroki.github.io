@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --surface-bg: light-dark(#fafafa, #0d1117);
+  --surface-card: light-dark(#ffffff, #161b22);
+  --surface-subtle: light-dark(#f3f4f6, #21262d);
+  --border-default: light-dark(#e5e7eb, #30363d);
+  --border-hover: light-dark(#d1d5db, #484f58);
+  --text-primary: light-dark(#111827, #e6edf3);
+  --text-secondary: light-dark(#4b5563, #9ca3af);
+  --text-muted: light-dark(#6b7280, #7d8590);
+  --accent-primary: light-dark(#0f766e, #2dd4bf);
+  --accent-soft: light-dark(#f0fdfa, #102a29);
+  --accent-border: light-dark(#99f6e4, #115e59);
+  --lang-vim: light-dark(#199f4b, #3fb950);
+  --lang-shell: light-dark(#3b873e, #89e051);
+
+  accent-color: var(--accent-primary);
+  scrollbar-color: light-dark(#c4c9d1, #484f58) transparent;
+}
+
+@theme inline {
+  --color-canvas: var(--surface-bg);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--surface-subtle);
+  --color-line: var(--border-default);
+  --color-line-hover: var(--border-hover);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-lang-vim: var(--lang-vim);
+  --color-lang-shell: var(--lang-shell);
+
+  --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.theme-to-dark {
+  display: inline-flex;
+}
+
+.theme-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-to-dark {
+    display: none;
+  }
+
+  .theme-to-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  .theme-to-dark {
+    display: none;
+  }
+
+  .theme-to-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  .theme-to-dark {
+    display: inline-flex;
+  }
+
+  .theme-to-light {
+    display: none;
+  }
+}

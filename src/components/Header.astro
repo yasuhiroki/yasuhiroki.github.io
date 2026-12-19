@@ -1,0 +1,61 @@
+---
+import { profile } from '../data/profile';
+import ThemeToggle from './ThemeToggle.astro';
+
+const navItems = [
+  { href: '#links', label: 'Links' },
+  { href: '#repositories', label: 'Repositories' },
+  { href: '#experience', label: 'Experience' },
+] as const;
+---
+
+<header>
+  <div class="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="font-mono text-sm font-semibold tracking-tight text-ink hover:text-accent transition-colors">
+        {profile.name}
+      </a>
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav aria-label="ページ内ナビゲーション" class="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm text-ink-secondary">
+          {navItems.map((item) => (
+            <a href={item.href} class="hover:text-ink transition-colors">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <ThemeToggle />
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-6 pt-12 pb-10 sm:pt-16 sm:pb-12">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+      <img
+        src={profile.avatarUrl}
+        alt={profile.name}
+        width="80"
+        height="80"
+        fetchpriority="high"
+        decoding="async"
+        class="w-20 h-20 rounded-full border border-line bg-subtle shrink-0 object-cover"
+      />
+      <div class="space-y-1.5">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+          {profile.name}
+        </h1>
+        <p class="text-sm sm:text-base text-ink-secondary">
+          お仕事のご依頼は
+          <a
+            href={profile.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent font-medium underline underline-offset-4 decoration-accent-border hover:decoration-accent transition-colors"
+          >
+            X
+          </a>
+          DM にて
+        </p>
+      </div>
+    </div>
+  </div>
+</header>

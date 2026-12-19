@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import LinksSection from '../components/LinksSection.astro';
+import RepositoriesSection from '../components/RepositoriesSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+---
+
+<Layout>
+  <Header />
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-6 pb-20 space-y-16">
+    <LinksSection />
+    <RepositoriesSection />
+    <ExperienceSection />
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="max-w-3xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-ink-muted">
+      <span>&copy; yasuhiroki</span>
+      <a href="#top" class="hover:text-ink transition-colors">
+        Top &uarr;
+      </a>
+    </div>
+  </footer>
+</Layout>

@@ -1,0 +1,165 @@
+---
+import { experienceAreas, timelineItems } from '../data/experience';
+
+const careerCount = timelineItems.filter((item) => item.type === 'career').length;
+const talkCount = timelineItems.filter((item) => item.type === 'talk').length;
+
+const filterOptions = [
+  { id: 'all', label: 'すべて', count: timelineItems.length },
+  { id: 'career', label: '経歴', count: careerCount },
+  { id: 'talk', label: 'スライド', count: talkCount },
+] as const;
+---
+
+<section id="experience" aria-labelledby="experience-heading" class="space-y-8">
+  <h2 id="experience-heading" class="text-lg font-semibold tracking-tight text-ink border-b border-line pb-2.5">
+    Experience
+  </h2>
+
+  <div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h3 class="text-sm font-semibold text-ink">Timeline</h3>
+
+      <div class="inline-flex items-center gap-1 rounded-lg border border-line bg-card p-1" role="group" aria-label="タイムラインの絞り込み">
+        {filterOptions.map((option, index) => (
+          <button
+            type="button"
+            data-timeline-filter={option.id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5',
+              index === 0
+                ? 'bg-accent-soft text-accent'
+                : 'text-ink-secondary hover:text-ink',
+            ]}
+          >
+            <span>{option.label}</span>
+            <span class="font-mono text-[11px] opacity-75">{option.count}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <ol class="relative border-l border-line ml-2.5 pl-6 space-y-3.5">
+      {timelineItems.map((item) => (
+        <li
+          data-timeline-item
+          data-kind={item.type}
+          class="relative"
+        >
+          {item.type === 'career' ? (
+            <>
+              <span
+                class="absolute -left-[31px] top-4 w-3 h-3 rounded-full bg-accent ring-4 ring-canvas"
+                aria-hidden="true"
+              />
+              <div class="rounded-xl border border-line bg-card p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-medium text-accent">
+                    {item.period}
+                  </span>
+                  <span class="inline-flex items-center rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent">
+                    {item.employmentType}
+                  </span>
+                </div>
+                <div class="text-sm sm:text-base font-semibold text-ink">
+                  {item.title}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <span
+                class="absolute -left-[29px] top-4 w-2 h-2 rounded-full bg-line-hover ring-4 ring-canvas"
+                aria-hidden="true"
+              />
+              <div class="rounded-xl border border-line bg-card/60 hover:bg-card px-4 py-3 transition-colors space-y-1">
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <time class="font-mono text-xs tabular-nums text-ink-muted">
+                    {item.date}
+                  </time>
+                  <span class="text-[11px] text-ink-muted rounded bg-subtle px-1.5 py-0.5">
+                    スライド
+                  </span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-medium text-ink hover:text-accent transition-colors"
+                  >
+                    {item.title}
+                  </a>
+                  <a
+                    href={item.placeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs text-ink-muted hover:text-ink-secondary transition-colors shrink-0"
+                  >
+                    {item.place}
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="space-y-4 pt-2">
+    <h3 class="text-sm font-semibold text-ink">主な経験領域</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {experienceAreas.map((area, index) => (
+        <div
+          class:list={[
+            'rounded-xl border border-line bg-card p-5 space-y-3',
+            index === experienceAreas.length - 1 && experienceAreas.length % 2 === 1
+              ? 'md:col-span-2'
+              : '',
+          ]}
+        >
+          <h4 class="text-sm font-semibold text-ink flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+            <span>{area.category}</span>
+          </h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm leading-relaxed text-ink-secondary">
+            {area.items.map((bullet) => (
+              <li class="flex items-start gap-2">
+                <span class="text-ink-muted select-none" aria-hidden="true">–</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-timeline-filter]');
+  const timelineRows = document.querySelectorAll<HTMLLIElement>('[data-timeline-item]');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.timelineFilter ?? 'all';
+
+      filterButtons.forEach((other) => {
+        const isActive = other === btn;
+        other.setAttribute('aria-pressed', String(isActive));
+        other.classList.toggle('bg-accent-soft', isActive);
+        other.classList.toggle('text-accent', isActive);
+        other.classList.toggle('text-ink-secondary', !isActive);
+        other.classList.toggle('hover:text-ink', !isActive);
+      });
+
+      timelineRows.forEach((row) => {
+        const kind = row.dataset.kind;
+        row.hidden = selected !== 'all' && kind !== selected;
+      });
+    });
+  });
+</script>

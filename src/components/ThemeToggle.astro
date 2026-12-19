@@ -1,0 +1,72 @@
+<button
+  id="theme-toggle"
+  type="button"
+  class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-line bg-card text-ink-secondary hover:text-ink hover:border-line-hover transition-colors cursor-pointer"
+  title="カラーテーマを切り替え"
+>
+  <span class="theme-to-dark items-center justify-center">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <span class="sr-only">ダークモードに切り替え</span>
+  </span>
+  <span class="theme-to-light items-center justify-center">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+    <span class="sr-only">ライトモードに切り替え</span>
+  </span>
+</button>
+
+<script>
+  const STORAGE_KEY = 'color-scheme';
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const button = document.getElementById('theme-toggle');
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const readStoredScheme = (): 'light' | 'dark' | null => {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyMetaScheme = (scheme: 'light' | 'dark' | null) => {
+    meta?.setAttribute('content', scheme ?? 'light dark');
+  };
+
+  button?.addEventListener('click', () => {
+    const systemPref: 'light' | 'dark' = darkMedia.matches ? 'dark' : 'light';
+    const currentOverride = readStoredScheme();
+    const rendered = currentOverride ?? systemPref;
+    const target: 'light' | 'dark' = rendered === 'dark' ? 'light' : 'dark';
+
+    if (target !== systemPref) {
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch {}
+      applyMetaScheme(target);
+    } else {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      applyMetaScheme(null);
+    }
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== STORAGE_KEY) return;
+    const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+    applyMetaScheme(next);
+  });
+</script>

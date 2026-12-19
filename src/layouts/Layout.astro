@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'yasuhiroki',
+  description = 'yasuhiroki のポートフォリオサイト。SNS・ブログリンク、GitHub の主要リポジトリ（Vim プラグイン・CLI ツール）、経験のタイムラインをまとめています。',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document
+            .querySelector('meta[name="color-scheme"]')
+            ?.setAttribute('content', stored);
+        }
+      } catch {}
+    </script>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body id="top" class="min-h-screen flex flex-col bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-ink">
+    <slot />
+  </body>
+</html>

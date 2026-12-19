@@ -1,0 +1,44 @@
+---
+import { socialLinks } from '../data/profile';
+---
+
+<section id="links" aria-labelledby="links-heading" class="space-y-5">
+  <h2 id="links-heading" class="text-lg font-semibold tracking-tight text-ink border-b border-line pb-2.5">
+    Links
+  </h2>
+
+  <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+    {socialLinks.map((link) => (
+      <li>
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 hover:border-line-hover transition-colors"
+        >
+          <div class="min-w-0 space-y-0.5">
+            <div class="text-sm font-medium text-ink group-hover:text-accent transition-colors">
+              {link.label}
+            </div>
+            <div class="text-xs text-ink-muted truncate">
+              {link.handle}
+            </div>
+          </div>
+          <svg
+            class="w-3.5 h-3.5 text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

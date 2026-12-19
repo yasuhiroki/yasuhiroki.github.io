@@ -1,14 +1,15 @@
 {
   "private": true,
   "name": "yasuhiroki.github.io",
-  "version": "1.0.0",
-  "description": "",
-  "main": "dist/main.js",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Portfolio site for yasuhiroki",
   "scripts": {
-    "start": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "repository": {
     "type": "git",
@@ -21,10 +22,12 @@
   },
   "homepage": "https://github.com/yasuhiroki/yasuhiroki.github.io#readme",
   "dependencies": {
-    "mithril": "^2.0.4",
-    "tachyons": "^4.11.1"
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "vite": "^8.0.16"
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "typescript": "^5.8.0"
   }
 }
